@@ -1,0 +1,27 @@
+[package]
+name = "localai"
+version = "0.1.0"
+edition = "2021"
+description = "Tiny local GGUF model importer + chat, built on llama.cpp"
+
+[lib]
+name = "localai"
+path = "src/lib.rs"
+
+[[bin]]
+name = "localai"
+path = "src/main.rs"
+
+[dependencies]
+llama-cpp-2 = { version = "=0.1.160", default-features = false, features = ["vulkan", "openmp"] }
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "x11"] }
+rfd = "0.15"
+dirs = "5"
+anyhow = "1"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

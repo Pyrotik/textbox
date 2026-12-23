@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Local AI
+Comment=Import and chat with local GGUF models
+Exec=localai
+Icon=utilities-terminal
+Categories=Utility;
